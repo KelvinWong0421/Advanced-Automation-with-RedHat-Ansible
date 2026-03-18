@@ -1,0 +1,8 @@
+---
+- name: Simple Web Setup
+  hosts: web
+  become: true
+  gather_facts: true
+
+  roles:
+    - webserver

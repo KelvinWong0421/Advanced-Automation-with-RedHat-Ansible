@@ -1,6 +1,6 @@
 ---
 - name: Gather system information and create directory
-  hosts: localhost
+  hosts: all
   connection: local
   gather_facts: true
 
