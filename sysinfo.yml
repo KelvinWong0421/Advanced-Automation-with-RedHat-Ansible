@@ -1,0 +1,24 @@
+---
+- name: Gather system information and create directory
+  hosts: localhost
+  connection: local
+  gather_facts: true
+
+  tasks:
+    - name: Print OS type
+      ansible.builtin.debug:
+        msg: "OS: {{ ansible_os_family }}"
+
+    - name: Print hostname
+      ansible.builtin.debug:
+        msg: "Hostname: {{ ansible_hostname }}"
+
+    - name: Create directory /tmp/ansible_exercise
+      ansible.builtin.file:
+        path: /tmp/ansible_exercise
+        state: directory
+      become: true
+
+    - name: Print completion message
+      ansible.builtin.debug:
+        msg: "System info gathered and directory created"
